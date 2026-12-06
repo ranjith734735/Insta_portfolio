@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ranjith I – Video Editor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#EEF0F6;--surface:#FFFFFF;--ink:#14172B;--muted:#5A5F7A;--line:#D5D9E8;
+  --c1:#5B6CFF;--c2:#FF6B5E;--c3:#18B995;--c4:#F2A900;--on-accent:#FFFFFF;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1224;--surface:#191D36;--ink:#ECEEFA;--muted:#A0A6C6;--line:#2A2F52;
+  --c1:#7D8BFF;--c2:#FF8277;--c3:#3DD6B0;--c4:#FFC24B;--on-accent:#0F1224;}}
+:root[data-theme="dark"]{--bg:#0F1224;--surface:#191D36;--ink:#ECEEFA;--muted:#A0A6C6;--line:#2A2F52;
+  --c1:#7D8BFF;--c2:#FF8277;--c3:#3DD6B0;--c4:#FFC24B;--on-accent:#0F1224;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02;letter-spacing:-.02em}
+h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:700;margin-bottom:1.5rem}
+section{padding:clamp(3rem,8vw,5.5rem) 0}
+.btn{display:inline-block;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.row{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2rem}
+
+/* hero + timeline */
+.hero{padding-top:clamp(2.5rem,7vw,5rem)}
+.lede{max-width:34rem;color:var(--muted);font-size:1.2rem;margin:1.5rem 0 0}
+.tl{margin-top:3rem;position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.75rem .75rem 1rem;overflow:hidden}
+.ruler{height:22px;margin-bottom:.5rem;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 5%);border-bottom:1px solid var(--line)}
+.track{display:flex;gap:4px;margin-top:6px;height:38px}
+.clip{border-radius:6px;font:600 .8rem/38px var(--body);padding:0 .6rem;white-space:nowrap;overflow:hidden;color:var(--on-accent)}
+.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.c4{background:var(--c4)}
+.gap{background:transparent}
+.head{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--c2);animation:scrub 3.2s cubic-bezier(.6,0,.3,1) forwards}
+.head::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top-color:var(--c2)}
+@keyframes scrub{to{left:100%}}
+@media (prefers-reduced-motion:reduce){.head{animation:none;left:38%}}
+
+/* reels */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem}
+.reel{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;text-decoration:none;color:#fff;background:var(--g);border:1px solid var(--line)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,12,30,.78))}
+.reel>*{position:relative;z-index:1}
+.reel h3{font-size:1.25rem;line-height:1.15}
+.reel p{margin:.35rem 0 0;font-size:.9rem;opacity:.9}
+.play{position:absolute!important;top:1rem;right:1rem;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;color:#14172B}
+.reel:hover .play{background:#fff}
+.note{color:var(--muted);font-size:.95rem;margin-top:1.25rem}
+
+/* skills */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem}
+.cols h3{font-size:1.25rem;margin-bottom:.6rem;padding-left:.75rem;border-left:5px solid var(--c1)}
+.cols div:nth-child(2) h3{border-color:var(--c2)}.cols div:nth-child(3) h3{border-color:var(--c3)}
+.cols ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.cols li{padding:.3rem 0;border-bottom:1px solid var(--line)}
+.stats{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:3rem}
+.stats b{display:block;font:800 2.2rem/1 var(--display)}
+.stats span{color:var(--muted);font-size:.95rem}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(2rem,6vw,4rem)}
+.contact p{max-width:32rem;opacity:.85}
+.contact .btn{background:var(--bg);color:var(--ink)}
+.contact .btn.alt{background:transparent;color:var(--bg);border-color:var(--bg)}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section class="hero">
+  <h1 id="name">Your Name</h1>
+  <p class="lede" id="tagline"></p>
+  <div class="row">
+    <a class="btn" href="#work">Watch my reels</a>
+    <a class="btn alt" id="igTop" href="#" rel="noopener">Follow on Instagram</a>
+  </div>
+  <div class="tl" aria-hidden="true">
+    <div class="ruler"></div>
+    <div class="track"><span class="clip c1" style="width:22%">Hook</span><span class="clip c2" style="width:14%">Cut</span><span class="clip c1" style="width:30%">Story</span><span class="clip c4" style="width:18%">Beat drop</span><span class="clip c2" style="width:12%">CTA</span></div>
+    <div class="track"><span class="clip gap" style="width:8%"></span><span class="clip c3" style="width:34%">Color grade</span><span class="clip gap" style="width:6%"></span><span class="clip c3" style="width:40%">Motion text</span></div>
+    <div class="track"><span class="clip c4" style="width:64%">Music + sound design</span><span class="clip c2" style="width:30%">Voice-over</span></div>
+    <div class="head"></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Selected reels</h2>
+  <div class="grid" id="reels"></div>
+  <p class="note">Each tile opens the original reel on Instagram.</p>
+</section>
+
+<section id="skills">
+  <h2>What I do</h2>
+  <div class="cols">
+    <div><h3>Editing</h3><ul id="s1"></ul></div>
+    <div><h3>Polish</h3><ul id="s2"></ul></div>
+    <div><h3>Tools</h3><ul id="s3"></ul></div>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Let’s work together</h2>
+    <p>I’m open to full-time roles, freelance projects, and brand collaborations. Send me a brief and I’ll reply within two days.</p>
+    <div class="row">
+      <a class="btn" id="mail" href="#">Email me</a>
+      <a class="btn alt" id="igBottom" href="#" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span id="foot"></span></footer>
+
+<script>
+// ✏️ EDIT THIS BLOCK – everything on the page comes from here.
+const ME = {
+  name: "Ranjith I",
+  handle: "ranjith_fx_",           // Instagram username, no @
+  email: "ranjithilayaraja14@gmail.com",
+  tagline: "Reel creator and video editor. I make short-form edits in CapCut and I’m learning After Effects to take them further.",
+  reels: [
+    {title:"Reel 1", note:"Watch on Instagram", url:"https://www.instagram.com/reel/Dasdr3iCwfg/", g:"linear-gradient(160deg,#5B6CFF,#8A4DFF)"},
+    {title:"Reel 2", note:"Watch on Instagram", url:"https://www.instagram.com/reel/DemO7aPyO44/", g:"linear-gradient(160deg,#FF6B5E,#FF9A5E)"},
+    {title:"Reel 3", note:"Watch on Instagram", url:"https://www.instagram.com/reel/DgPtT0LSTYt/", g:"linear-gradient(160deg,#18B995,#2D8CFF)"},
+    {title:"Reel 4", note:"Watch on Instagram", url:"https://www.instagram.com/reel/DerzwrYSPwE/", g:"linear-gradient(160deg,#F2A900,#E8506E)"},
+    {title:"Reel 5", note:"Watch on Instagram", url:"https://www.instagram.com/reel/DgH72kASwPq/", g:"linear-gradient(160deg,#3B3F7A,#5B6CFF)"},
+  ],
+  editing: ["Reels and short-form edits","Beat-synced music edits","Cinematic and aesthetic edits","Meme and caption edits"],
+  polish:  ["Text and captions","Transitions and effects","Color and filters","Motion graphics (learning)"],
+  tools:   ["CapCut","After Effects (learning)"],
+  stats:   [["176","posts"],["1,455","followers"],["26.2K","views in the last 30 days"]]
+};
+
+const $ = id => document.getElementById(id);
+const ig = "https://instagram.com/" + ME.handle;
+document.title = ME.name + " – Video Editor";
+$("name").textContent = ME.name;
+$("tagline").textContent = ME.tagline;
+$("igTop").href = ig; $("igBottom").href = ig;
+$("mail").href = "mailto:" + ME.email;
+$("foot").textContent = "© " + new Date().getFullYear() + " " + ME.name + " · @" + ME.handle;
+
+$("reels").innerHTML = ME.reels.map(r =>
+  `<a class="reel" style="--g:${r.g}" href="${r.url || ig}" target="_blank" rel="noopener" aria-label="Watch ${r.title} on Instagram">
+     <span class="play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></span>
+     <h3>${r.title}</h3><p>${r.note}</p></a>`).join("");
+[["s1","editing"],["s2","polish"],["s3","tools"]].forEach(([id,k]) => $(id).innerHTML = ME[k].map(x => `<li>${x}</li>`).join(""));
+$("stats").innerHTML = ME.stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
+</script>
+</body>
+</html>
